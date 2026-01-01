@@ -1,0 +1,96 @@
+@mixin neon-glow($color, $intensity: var(--glow-intensity)) {
+  box-shadow:
+    0 0 2px 1px $color,
+    0 0 4px 2px $color,
+    0 0 5px 1px $color;
+  opacity: $intensity;
+}
+
+@mixin neon-text($color) {
+  color: $color;
+  text-shadow:
+    0 0 2px $color,
+    0 0 4px $color,
+    0 0 5px $color;
+}
+
+@mixin neon-border($color, $width: 2px) {
+  border: $width solid $color;
+  box-shadow:
+    inset 0 0 2px 1px $color,
+    0 0 2px 1px $color,
+    0 0 4px 2px $color;
+}
+
+@mixin neon-animation($animation, $duration: 1s, $timing: ease-in-out, $delay: 0s, $iteration: infinite) {
+  animation: $animation $duration $timing $delay $iteration;
+}
+
+@mixin neon-hover-glow($color, $scale: 1.02) {
+  transition: all 0.3s ease;
+  &:hover {
+    transform: scale($scale);
+    box-shadow:
+      0 0 2px 1px $color,
+      0 0 4px 2px $color,
+      0 0 5px 1px $color;
+  }
+}
+
+@mixin neon-pulse-animation($color) {
+  @include neon-animation(neon-pulse);
+  &:hover {
+    @include neon-animation(neon-glow, 2s);
+  }
+}
+
+@mixin neon-pulse-slow-animation($color) {
+  @include neon-animation(neon-pulse-slow, 3.5s);
+}
+
+@mixin neon-hover-glow-intensify($color) {
+  transition: all 0.3s ease;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 0 4px 1px $color,
+      0 0 8px 2px $color,
+      0 0 12px 1px $color;
+  }
+}
+
+@mixin neon-focus-transition($color) {
+  transition: all 0.3s ease;
+  &:focus {
+    transform: scale(1.02);
+    box-shadow:
+      0 0 4px 1px $color,
+      0 0 8px 2px $color,
+      0 0 12px 1px $color;
+  }
+}
+
+@mixin neon-active-transition($color) {
+  transition: all 0.2s ease;
+  &:active {
+    transform: scale(0.98);
+    box-shadow:
+      0 0 2px 1px $color,
+      0 0 4px 1px $color;
+  }
+}
+
+@mixin neon-float-animation($duration: 3s) {
+  @include neon-animation(neon-float, $duration);
+}
+
+@mixin neon-shimmer-effect($color) {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba($color, 0.4),
+    transparent
+  );
+  background-size: 200% 100%;
+  @include neon-animation(neon-shimmer, 2s);
+}
